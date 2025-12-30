@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sri Satya Guest House</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(#0f2027,#203a43,#2c5364);
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      background: #fff;
+      max-width: 380px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    h2 {
+      text-align: center;
+      color: #2c5364;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      background: #2c5364;
+      color: white;
+      border: none;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0f2027;
+    }
+    #msg {
+      text-align: center;
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🏨 Sri Satya Guest House</h2>
+
+  <form onsubmit="return bookRoom()">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+    <label>Check-in Date</label>
+    <input type="date" id="checkin" required>
+
+    <label>Check-out Date</label>
+    <input type="date" id="checkout" required>
+
+    <select id="room" required>
+      <option value="">Select Room</option>
+      <option>Room 1</option>
+      <option>Room 2</option>
+      <option>Room 3</option>
+      <option>Room 4</option>
+      <option>Room 5</option>
+      <option>Room 6</option>
+    </select>
+
+    <input type="number" id="guests" placeholder="No. of Guests (Max 3)" max="3" required>
+
+    <button type="submit">📩 Book Now</button>
+  </form>
+
+  <div id="msg"></div>
+</div>
+
+<script>
+function bookRoom() {
+  let ci = new Date(document.getElementById("checkin").value);
+  let co = new Date(document.getElementById("checkout").value);
+
+  if (co <= ci) {
+    alert("Check-out date must be after Check-in date");
+    return false;
+  }
+
+  document.getElementById("msg").innerHTML =
+    "✅ Booking submitted! We will contact you soon.";
+
+  return false;
+}
+</script>
+
+</body>
+</html>
